@@ -1,21 +1,20 @@
 # LAB | Scrum: Plan the Sprint With Real Constraints
 
+**In short:** the product owner wants 24 stories, but the team can only deliver about half. You work out how much the team can really do, pick and order the stories, and write down honestly what is left out and why.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| a backlog of 24 stories (over 100 points), the team's past velocity, and a list of constraints | a `sprint-plan.md` with a goal, an ordered backlog that fits, what is left out, a Definition of Done and risks, and a green `verify.sh` |
+
 ## The situation
 
-```text
-MEETING MINUTES - Sprint planning                         Monday 09:30
-Present   : the team, the product owner
-09:31 PO     : "We need everything by the launch."  (24 stories)
-09:33 Team   : Maya is out for three days. Sam has four days of other commitments.
-09:35 Team   : there is a P1 bug in production since Friday
-09:38 Team   : some stories cannot start before others finish
-09:41 Team   : two stories are 13 points: too big to finish, too big to trust
-09:44 Data   : last three sprints delivered 31, 28 and 34 points
-09:45 Stake. : "We want 60."
-09:46 -      : (silence)
-```
+Monday, 09:30, sprint planning. You are Scrum Master and developer in one. The facts on the table:
 
-You are Scrum Master and developer in one. The minutes stop where the decision should be. Plan a sprint the team can **honestly** deliver, and write down what is not in it.
+- The product owner wants "everything by the launch", and a stakeholder asks for 60 points.
+- The last three sprints delivered 31, 28 and 34 points.
+- Maya is out for three days, and Sam has four days of other commitments.
+- A P1 bug has been in production since Friday.
+- Some stories depend on others, and two are 13 points: too big to trust.
 
 > **Your mission**
 > - Work out the sprint **capacity** from velocity and availability
@@ -67,7 +66,7 @@ Write the three numbers and the result at the top of your plan. You should commi
 
 ## Part 3 - Build the sprint
 
-Create `sprint-plan.md` with exactly these sections (the headings matter, the checker looks for them):
+Create `sprint-plan.md` with `nano sprint-plan.md` (`Ctrl+O`, `Enter` saves, `Ctrl+X` closes), with exactly these sections (the headings matter, the checker looks for them):
 
 ```text
 # Sprint 15 plan
