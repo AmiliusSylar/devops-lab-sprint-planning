@@ -26,6 +26,24 @@ Monday, 09:30, sprint planning. You are Scrum Master and developer in one. The f
 
 ---
 
+## Words you will meet
+
+| Word | In plain words |
+|------|----------------|
+| **sprint** | a fixed period (here 10 working days) in which the team finishes a set of stories |
+| **backlog** | the list of everything people want, in order of importance |
+| **story** | one piece of work that gives users something, like "custom aliases for short links" |
+| **story points** | a relative size of a story (a 5 is about 2.5 times a 2). Points are not hours: they compare stories with each other |
+| **velocity** | how many points the team **completed** in a past sprint |
+| **capacity** | how many points the team can honestly take in *this* sprint, given who is available |
+| **product owner** | the person who decides what is most valuable and talks to the stakeholders |
+| **sprint goal** | one sentence: the outcome the sprint is for |
+| **Definition of Done** | the checklist a story must pass to count as finished (for example: reviewed, tested, deployed) |
+| **dependency** | a story that cannot start before another one is finished |
+| **spike** | a short time-boxed experiment to learn something, not to ship a feature |
+
+---
+
 ## Part 0 - Set the scene
 
 Fork this repository and clone your fork. Three files hold the facts:
@@ -34,7 +52,16 @@ Fork this repository and clone your fork. Three files hold the facts:
 - `team.csv`: who is available how many days out of the ten days of the sprint
 - `velocity.csv`: what the team committed to and **completed** in the last three sprints
 
-Open them in a spreadsheet or a text editor.
+Open them in a spreadsheet, or read them in the terminal (a CSV file is just text with commas between the columns; `column` lines them up, and `q` quits `less`):
+
+```bash
+column -s, -t team.csv
+column -s, -t velocity.csv
+cut -d, -f1,2,3 backlog.csv | column -s, -t      # id, title and type
+cut -d, -f1,4,5,6,7,8 backlog.csv | column -s, -t   # id, value, points, depends_on, risk, must
+```
+
+You can also add `| less -S` at the end of a long one to scroll sideways.
 
 ---
 
@@ -57,6 +84,8 @@ Calculate in your notes:
 1. **Average velocity** = the mean of the *completed* column (not the committed one).
 2. **Availability** = total days available divided by total days in the sprint.
 3. **Capacity** = average velocity x availability, rounded **down**.
+
+A worked example with **different** numbers: the last three sprints completed 20, 24 and 22 points, so the average is 22. Two people, one available 8 days out of 10 and the other 10 out of 10: that is 18 days out of 20, so availability is 0.9. Capacity is 22 x 0.9 = 19.8, rounded down to **19**. Now do the same with the files of this lab.
 
 Write the three numbers and the result at the top of your plan. You should commit to between **80% and 100%** of capacity: less is wasteful, more is a promise you will break.
 
@@ -90,14 +119,41 @@ One or two sentences, 10 to 40 words, describing the outcome for users, not a li
 - at least two bullets
 ```
 
+**A method if you do not know where to start** (it is a recipe, not the answer):
+
+<details>
+<summary>Show the method</summary>
+
+1. Write the `must` story first.
+2. For the others, work out **value per point** (value divided by points): a 9-value story of 3 points beats a 9-value story of 13 points.
+3. Go down your list from the best value per point. Before you add a story, check its `depends_on`: if the dependency is not in the plan, add that first (and count its points).
+4. Skip stories that are too big (over 8 points) or that would need a risky chain you cannot finish. Stop when you are between 80% and 100% of capacity.
+5. Run `python3 verify.py`, read what it says, adjust, and write the *reasons* in the notes. The checker accepts many different good plans.
+
+</details>
+
 Rules:
 
 - Backlog lines look like `- S01 (2 pts): note`. List them **in the order you would work on them**. A story's dependency must appear **before** it and must be in the sprint.
 - Include the `must` story.
 - Total points: between 80% and 100% of your capacity.
-- Stories over 8 points cannot go in whole. If you want one, **slice** it: use ids like `S09a (5 pts)` and `S09b (5 pts)` where each slice can be released on its own and is no bigger than the parent. Slicing is a skill, think about *vertical* slices (a thin piece of the whole feature) and not horizontal ones ("do the database part first").
+- Stories over 8 points cannot go in whole. If you want one, **slice** it: use ids like `S09a (5 pts)` and `S09b (5 pts)` where each slice can be released on its own and is no bigger than the parent. Slicing is a skill, think about *vertical* slices (a thin piece of the whole feature) and not horizontal ones ("do the database part first"). For example, "export a report" can be sliced vertically into "export the last 7 days as a CSV file" (usable on its own) and "add date filters and PDF"; a horizontal cut would be "write the export query" and "write the export button", where neither is useful alone.
 - At most one spike.
 - Under **Left out**, list at least three stories with a reason you could say to the product owner.
+
+Here is what the sections look like for a **different, made-up** team, so you can see the level of detail (do not copy it):
+
+```text
+## Sprint goal
+Customers can book a table online and get a confirmation email, so the cafe stops taking bookings by phone.
+
+## Sprint backlog
+- B01 (2 pts): fixes the double-booking bug that is costing real customers today
+- B03 (5 pts): the booking form; the other stories need it
+
+## Left out
+- B07: the loyalty points need the booking form first, and the form is not finished yet
+```
 
 > **Break it** Run `python3 verify.py` early and often. Break your own plan on purpose: put a story before its dependency, go over capacity by one point, drop the must. Read how each failure is reported.
 
