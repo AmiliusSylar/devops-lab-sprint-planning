@@ -61,6 +61,24 @@ cut -d, -f1,2,3 backlog.csv | column -s, -t      # id, title and type
 cut -d, -f1,4,5,6,7,8 backlog.csv | column -s, -t   # id, value, points, depends_on, risk, must
 ```
 
+**You should see** (the first lines of each):
+
+```text
+person  role       days_available  days_in_sprint
+Maya    backend    7               10
+Priya   backend    10              10
+
+sprint     committed  completed
+Sprint 12  34         31
+Sprint 13  32         28
+
+id   value  points  depends_on  risk  must
+S01  10     2       low         yes
+S02  9      5       low         no
+```
+
+In the last table an empty `depends_on` is simply skipped by `column`, so the row looks shorter: S01 and S02 depend on nothing.
+
 You can also add `| less -S` at the end of a long one to scroll sideways.
 
 ---
